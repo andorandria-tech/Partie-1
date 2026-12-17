@@ -155,21 +155,24 @@ Coller ici le résultat de la commande suivante, exécutée à la fin du TD :
 
 ```text
 git shortlog -sne --all
+   6  andorandria-tech <andorandria56@gmail.com>
+   5  narovana twain <narovanatwain123@gmail.com>
 ```
 
 | Membre | Nombre de commits | Part estimée du travail (%) | Parties réalisées |
 |---|---|---|---|
 | | | | |
-| | | | |
+| | | |   |
 
 ### Questions de compréhension (réponses individuelles, 3 lignes maximum)
 
 | Question | Réponse de l'étudiant 1 | Réponse de l'étudiant 2 |
 |---|---|---|
-| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? | | |
-| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? | | |
-| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? | | |
-| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? | | |
+| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? | Un chemin relatif comme `assets/images/...` est interprété par rapport à l'URL courante. Sur une route à paramètre comme `/produit/5`, le navigateur chercherait `/produit/assets/images/...` qui n'existe pas, alors que le `/` initial force la recherche depuis la racine `public/`. | Sans le `/` au début, les images cassent dès qu'on navigue dans une sous-route comme `/categorie/1` ou `/produit/3`. Le chemin absolu `/assets/images/...` garantit que le navigateur part toujours de la racine du serveur web. |
+| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? | Regrouper les styles dans `style.css` évite de dupliquer le code dans chaque vue PHP et rend le HTML beaucoup plus lisible. Les variables CSS (`--accent`, `--fond`, `--olive`) permettent de modifier la charte graphique à un seul endroit pour tout le site. | Cela permet de séparer la structure HTML de la mise en forme et d'éviter de répéter les mêmes propriétés `style="..."` sur toutes les cartes et boutons. Grâce aux variables dans `:root`, changer une couleur met automatiquement à jour toutes les pages. |
+| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? | La requête préparée (`prepare` et `execute`) protège l'application contre les injections SQL en séparant la structure de la requête des données envoyées par l'utilisateur dans l'URL (`@id`). | Concaténer directement `$_GET` ou le paramètre `@id` dans la chaîne SQL permettrait à un utilisateur malveillant de modifier la requête. La requête préparée sécurise les paramètres et gère automatiquement leur typage. |
+| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? | La mise en place de la fonction commune `page($vue, $donnees)` et le découpage du layout, car il fallait bien comprendre comment FlightPHP injecte plusieurs sous-vues (`header`, `footer`, `contenu`) dans le squelette principal sans perdre les variables. | La requête SQL des produits similaires (`ORDER BY (categorie_id = ?) DESC`) et la gestion des routes avec paramètres (`@id:[0-9]+`), car il fallait trier en priorité les produits de la même catégorie tout en excluant le produit déjà affiché. |
+
 
 ---
 
@@ -177,10 +180,10 @@ git shortlog -sne --all
 
 | Étape | Terminé (oui, partiel, non) | Reste à faire ou limites connues |
 |---|---|---|
-| 0 | | |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 0 | oui | Architecture MVC, layout, header/footer séparés, chemins absolus et extraction principale de `style.css` fonctionnels (quelques styles mineurs sont restés en ligne dans `home.php` et `fiche.php`). |
+| 1 | oui | Table `categorie` créée avec les 4 catégories (Femmes, Hommes, Enfants, Accessoires) ; menu, bande verte, vignettes en arche (`:nth-child(even)`) et footer générés dynamiquement. |
+| 2 | partiel | Routes `/produits` et `/categorie/@id`, onglets actifs, décalage `:nth-child(3n+2)`, message catégorie vide et nouveautés de l'accueil fonctionnels ; la pagination facultative (`LIMIT`/`OFFSET` avec `?page=2`) n'a pas été implémentée. |
+| 3 | partiel | Route `/produit/@id`, erreur 404 (`Flight::notFound()`), calcul JS du total avec le prix PHP et tri des produits similaires fonctionnels ; les 2 vignettes supplémentaires de la fiche produit et l'ajout réel au panier restent à faire (prévus en partie 2). |
 
 ---
 
