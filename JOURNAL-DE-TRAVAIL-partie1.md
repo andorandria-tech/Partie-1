@@ -49,9 +49,16 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 |---|---|---|---|---|---|---|---|---|
 | *Exemple* 17/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu et vignettes de l'accueil en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php`, `app/views/home.php` | `a1b2c3d` | OK |
-| | | | | | | | | |
-| | | | | | | | | |
-| | | | | | | | | |
+|17/12/2026 | 9h:30 | 10h | Randriamampiadanirina Ando Nantenaina|0 | installation FlightPHP, layout, header, footer, extraction du CSS (style.css), chemins /assets/images| index.php, app/views/layout.php, app/views/partials/header.php, app/views/partials/footer.php, public/assets/css/style.css|[etape-0] identification membres journal | OK |
+|17/12/2026 |10h | 10h:30|Randriamampiadanirina Ando Nantenaina |1 |
+Table categorie, menu, bande, vignettes et footer issus de la base SQLite
+| sql/schema.sql, app/models/categorie.php, app/views/home.php, app/views/partials/header.php, app/views/partials/footer.php| [etape 1] base Sqlite| OK  |
+|17/12/2026  | 10h:30| 11h:15 |Ravelojaona Narovana Andrandraina francio | 2| 
+Création table produit, page /produits, filtre par catégorie et affichage des nouveautés sur l'accueil
+|sql/schema.sql, app/models/produit.php, app/views/produits.php, app/views/home.php, index.php |faroa |OK |
+|17/12/2026 |11h:30 |12h:10 |3 |
+Fiche produit dynamique (calcul prix, quantité et total) et affichage des produits similaires
+| app/models/produit.php, app/views/produit.php, public/assets/js/script.js| faroa|Ok|
 
 ---
 
