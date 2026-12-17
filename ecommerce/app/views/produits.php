@@ -18,6 +18,17 @@
     <?php if (empty($produits)): ?>
         <p style="padding: 40px 0; color: var(--discret); font-size: 18px;">Aucun produit pour le moment.</p>
     <?php else: ?>
+        <style>
+            .grille-liste {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 48px 28px !important;
+            }
+            .grille-liste .carte-produit {
+                margin-top: 0 !important;
+                height: auto !important;
+            }
+        </style>
         <div class="grille-produits grille-liste">
             <?php foreach ($produits as $prod): ?>
                 <a href="/produit/<?= (int)$prod['id'] ?>" class="carte-produit">

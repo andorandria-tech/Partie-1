@@ -15,64 +15,101 @@ a:hover, a.active { color: var(--accent); }
 img { max-width: 100%; display: block; }
 
 .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
-.section { padding: 64px 0; }
-.titre-section { font-family: var(--titre); font-size: 36px; margin: 0 0 12px; font-weight: 600; }
+.section { padding: 64px 40px; }
+.titre-section { font-family: var(--titre); font-size: 40px; line-height: 1.1; margin: 0 0 12px; font-weight: 400; }
 .titre-section em { color: var(--accent); font-style: italic; }
 .sous-titre { color: var(--texte-2); margin: 0 0 36px; font-size: 16px; }
 
 /* Boutons */
 .bouton { display: inline-block; border-radius: 999px; padding: 14px 30px; font-weight: 700; background: var(--accent); color: #fff; border: 1px solid var(--accent); cursor: pointer; font-size: 14px; }
 .bouton:hover { background: #963820; color: #fff; }
+.bouton-blanc { display: inline-block; border-radius: 999px; padding: 13px 28px; font-weight: 700; background: var(--fond); color: var(--texte); font-size: 14px; }
+.bouton-blanc:hover { background: #fff; color: var(--texte); }
 .bouton-contour { background: transparent; color: var(--texte); border: 1px solid var(--texte); }
 .bouton-contour:hover { background: var(--texte); color: var(--fond); }
-.lien-souligne { text-decoration: underline; font-weight: 700; font-size: 15px; }
+.lien-souligne { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px; }
 
 /* Header */
 .annonce { background: var(--texte); color: var(--fond); text-align: center; padding: 10px; font-size: 13px; letter-spacing: 0.5px; }
-header.site-header { border-bottom: 1px solid rgba(31, 27, 22, 0.15); padding: 20px 0; }
+header.site-header { padding: 24px 0; }
 .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-.logo { font-family: var(--titre); font-size: 28px; font-weight: 700; }
+.logo { font-family: var(--titre); font-style: italic; font-size: 30px; font-weight: 600; }
 .logo em { color: var(--accent); font-style: italic; }
 .menu { display: flex; gap: 28px; font-weight: 500; font-size: 15px; }
 
-/* Hero Accueil */
-.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; padding: 48px 0; }
-.hero h1 { font-family: var(--titre); font-size: 48px; line-height: 1.15; margin: 0 0 20px; }
-.hero h1 em { color: var(--accent); font-style: italic; }
-.hero img { border-radius: 12px; width: 100%; height: 480px; object-fit: cover; }
+/* Hero Accueil (Identique maquette version-A) */
+.hero-v1 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 32px 40px 72px; }
+.hero-surtitre { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 16px; }
+.hero-texte h1 { font-family: var(--titre); font-size: 58px; font-weight: 400; line-height: 1.05; margin: 0 0 24px; letter-spacing: -0.02em; }
+.hero-texte h1 em { color: var(--accent); font-style: italic; }
+.hero-texte .sous-titre { max-width: 420px; margin-bottom: 32px; }
+.hero-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+
+.hero-visuels { position: relative; display: flex; justify-content: flex-end; padding-left: 60px; }
+.hero-arche { width: 380px; height: 490px; object-fit: cover; border-radius: 999px 999px 0 0; }
+.hero-medaillon-haut { position: absolute; top: 10px; left: 20px; width: 125px; height: 145px; object-fit: cover; border-radius: 999px 999px 12px 12px; border: 4px solid var(--fond); }
+.hero-medaillon-bas { position: absolute; bottom: -20px; left: 0; width: 175px; height: 175px; object-fit: cover; border-radius: 50%; border: 6px solid var(--fond); }
+.hero-badge { position: absolute; bottom: 18px; right: 18px; width: 96px; height: 96px; border-radius: 50%; background: var(--accent); color: var(--fond); font-family: var(--titre); font-style: italic; font-size: 14px; line-height: 1.2; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-10deg); }
 
 /* Bandeau vert olive */
-.bande-olive { background: var(--olive); color: var(--fond); padding: 28px 0; }
-.bande-olive-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 24px; text-align: center; }
-.bande-olive h3 { font-family: var(--titre); margin: 0 0 4px; font-size: 20px; }
-.bande-olive p { margin: 0; font-size: 14px; opacity: 0.9; }
+.bande-olive { background: var(--olive); color: var(--fond); padding: 32px 0; }
+.bande-olive-grid { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 24px; }
+.bande-item { font-family: var(--titre); font-style: italic; font-size: 26px; color: var(--fond); }
+.bande-item:hover { color: #fff; opacity: 0.85; }
 
-/* Vignettes catégories (Arches) */
-.grille-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; padding-bottom: 56px; }
-.carte-categorie { text-align: center; display: block; }
-.carte-categorie:nth-child(even) { transform: translateY(56px); }
+/* Vignettes catégories (Quatre façons de s'habiller) */
+.entete-quatre { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+.entete-quatre .sous-titre { max-width: 320px; margin: 0; font-size: 14px; }
+.grille-categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-bottom: 56px; }
+.carte-categorie { display: block; }
+.carte-categorie:nth-child(even) { transform: translateY(48px); }
 .carte-categorie img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 999px 999px 0 0; margin-bottom: 14px; }
-.carte-categorie .num { color: var(--discret); font-size: 13px; display: block; }
-.carte-categorie h3 { font-family: var(--titre); font-size: 22px; margin: 4px 0; }
-.carte-categorie p { color: var(--texte-2); font-size: 14px; margin: 0; }
+.carte-cat-bas { display: flex; justify-content: space-between; align-items: baseline; }
+.carte-cat-bas h3 { font-family: var(--titre); font-weight: 400; font-size: 20px; margin: 0; }
+.carte-cat-bas .num { color: var(--discret); font-size: 12px; }
 
-/* Grille Produits */
-.grille-produits { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
-.grille-liste { padding-bottom: 56px; }
-.grille-liste .carte-produit:nth-child(3n+2) { transform: translateY(56px); }
-.carte-produit { display: block; }
-.carte-produit img { width: 100%; aspect-ratio: 370/390; object-fit: cover; border-radius: 6px; margin-bottom: 14px; }
+/* Section Les nouveautés (Disposition 2 colonnes comme version-A) */
+.ligne-nouveautes { display: grid; grid-template-columns: 260px 1fr; gap: 36px; border-top: 1px solid rgba(31, 27, 22, 0.25); padding: 48px 0; align-items: start; }
+.ligne-nouveautes:last-child { border-bottom: 1px solid rgba(31, 27, 22, 0.25); }
+.col-nouveautes-info h3 { font-family: var(--titre); font-style: italic; font-weight: 400; font-size: 30px; margin: 0 0 12px; }
+.col-nouveautes-info p { color: var(--texte-2); font-size: 14px; margin: 0 0 20px; }
+
+/* Grille Produits (3 colonnes fixes, zéro chevauchement) */
+.grille-produits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.grille-liste { gap: 48px 28px; padding-bottom: 56px; }
+.grille-liste .carte-produit:nth-child(3n+2) { margin-top: 56px; }
+.carte-produit { display: flex; flex-direction: column; gap: 12px; }
+.carte-produit img { width: 100%; aspect-ratio: 370/390; object-fit: cover; border-radius: 4px; }
 .carte-produit-info { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.carte-produit h3 { font-family: var(--titre); margin: 0; font-weight: 600; }
+.carte-produit h3, .carte-produit h4 { font-family: var(--titre); margin: 0; font-weight: 400; }
 .titre-liste { font-size: 24px; }
-.titre-accueil { font-size: 20px; }
-.prix { font-weight: 700; color: var(--texte-2); }
+.titre-accueil { font-size: 18px; }
+.prix { font-weight: 700; font-size: 14px; color: var(--texte); }
+
+/* Bannière Maroquinerie */
+.banniere-maroquinerie { background: var(--olive); color: var(--fond); border-radius: 16px; padding: 56px 64px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+.maro-surtitre { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; }
+.maro-texte h2 { font-family: var(--titre); font-weight: 400; font-size: 40px; line-height: 1.12; margin: 0 0 18px; }
+.maro-texte h2 em { font-style: italic; }
+.maro-texte p { opacity: 0.9; font-size: 15px; max-width: 380px; margin: 0 0 28px; }
+.maro-images { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+.arche-maro-1 { width: 100%; height: 310px; object-fit: cover; border-radius: 999px 999px 0 0; }
+.arche-maro-2 { width: 100%; height: 260px; object-fit: cover; border-radius: 999px 999px 0 0; }
+
+/* Newsletter */
+.newsletter-bloc { text-align: center; max-width: 620px; margin: 0 auto; padding-top: 24px; }
+.newsletter-bloc h2 { font-family: var(--titre); font-weight: 400; font-size: 40px; line-height: 1.15; margin: 0 0 14px; }
+.newsletter-bloc h2 em { color: var(--accent); font-style: italic; }
+.newsletter-bloc p { color: var(--texte-2); font-size: 15px; margin: 0 0 28px; }
+.newsletter-form { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.newsletter-form input { padding: 14px 22px; border-radius: 999px; border: 1.5px solid var(--texte); background: transparent; font-size: 14px; width: 290px; outline: none; }
+.newsletter-form button { padding: 14px 28px; border-radius: 999px; border: none; background: var(--texte); color: var(--fond); font-weight: 700; font-size: 14px; cursor: pointer; }
 
 /* Onglets & Fil d'Ariane */
-.ariane { color: var(--discret); font-size: 14px; margin-bottom: 16px; }
-.onglets { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
-.onglet { padding: 8px 20px; border-radius: 999px; border: 1px solid rgba(31, 27, 22, 0.25); font-size: 14px; font-weight: 500; }
-.onglet.actif { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ariane { color: var(--discret); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+.onglets { display: flex; gap: 28px; flex-wrap: wrap; margin: 36px 0; padding: 12px 0; border-top: 1.5px solid var(--texte); border-bottom: 1px solid #CFC5B5; }
+.onglet { padding: 6px 0; font-size: 15px; font-weight: 500; }
+.onglet.actif { color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--accent); }
 
 /* Fiche Produit */
 .fiche-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: start; }
@@ -84,9 +121,18 @@ header.site-header { border-bottom: 1px solid rgba(31, 27, 22, 0.15); padding: 2
 .qte-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--texte); background: transparent; font-size: 18px; cursor: pointer; }
 
 /* Footer */
-footer.site-footer { background: var(--texte); color: var(--fond); padding: 56px 0 32px; margin-top: 64px; }
-.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; margin-bottom: 40px; }
-.footer-grid h4 { font-family: var(--titre); margin: 0 0 16px; font-size: 18px; }
+footer.site-footer { background: var(--texte); color: var(--fond); padding: 64px 0 32px; margin-top: 48px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 40px; }
+.footer-grid h4 { font-family: var(--titre); margin: 0 0 16px; font-size: 16px; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; }
 .footer-grid li { margin-bottom: 8px; font-size: 14px; opacity: 0.85; }
-.footer-bottom { border-top: 1px solid rgba(245, 239, 230, 0.15); padding-top: 24px; text-align: center; font-size: 13px; opacity: 0.7; }
+.footer-bottom { border-top: 1px solid rgba(245, 239, 230, 0.15); padding-top: 24px; font-size: 13px; opacity: 0.7; }
+
+/* Responsive */
+@media (max-width: 960px) {
+    .hero-v1, .banniere-maroquinerie, .ligne-nouveautes { grid-template-columns: 1fr; }
+    .grille-categories { grid-template-columns: repeat(2, 1fr); }
+    .grille-produits { grid-template-columns: repeat(2, 1fr); }
+    .grille-liste .carte-produit:nth-child(3n+2) { margin-top: 0; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
