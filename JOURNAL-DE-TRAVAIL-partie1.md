@@ -14,8 +14,8 @@
 | Date du TD | 17 decembre 2026|
 | Dépôt Git (URL) |https://github.com/andorandria-tech/Partie-1.git |
 | Branche rendue | `main` |
-| Dernier commit rendu (hash) | |
-| Lien vers le dépôt public ou accès donné à l'enseignant | |
+| Dernier commit rendu (hash) |git commit -m "farany" |
+| Lien vers le dépôt public ou accès donné à l'enseignant |https://github.com/andorandria-tech/Partie-1 |
 
 ### Membres du groupe
 
@@ -161,8 +161,9 @@ git shortlog -sne --all
 
 | Membre | Nombre de commits | Part estimée du travail (%) | Parties réalisées |
 |---|---|---|---|
-| | | | |
-| | | |   |
+| Randriamampiadanirina Ando Nantenaina (ETU5033)| 6| 50 %|Étapes 0 et 1 : architecture MVC FlightPHP, intégration layout/header/footer/CSS, création de la base SQLite et affichage dynamique des catégories|
+| Ravelojaona Narovana Andrandraina Franc(ETU5110)| 5| 50 %| Étapes 2 et 3 : table produit, catalogue /produits, filtre par catégorie, nouveautés de l'accueil, fiche produit dynamique (calcul total) et produits similaires.
+|
 
 ### Questions de compréhension (réponses individuelles, 3 lignes maximum)
 
