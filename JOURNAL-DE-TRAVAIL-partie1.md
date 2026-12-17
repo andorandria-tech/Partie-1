@@ -63,52 +63,57 @@ Un bloc par prompt. Copier le modèle.
 
 ### Prompt n° 1
 
-- **Date et heure :**
-- **Auteur :** Prénom NOM
-- **Outil et modèle :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
-- **Étape concernée :**
-- **Objectif visé :**
+
+- **Date et heure :** 17/12/2026 à 09h45
+- **Auteur :** ETU5033
+- **Outil et modèle :** Gemini
+- **Étape concernée :** Étape 0 et Étape 1 (Architecture MVC et base SQLite)
+- **Objectif visé :** Mettre en place l'arborescence demandée, créer le script SQL
 
 **Prompt envoyé :**
 
 ```text
-(coller ici le prompt complet)
+Peux-tu me donner la structure exacte des dossiers pour le projet e-commerce FlightPHP, le script SQL pour créer les tables categorie et produit avec les données du TD, et comment corriger une erreur de syntaxe à l'importation dans SQLite ?
+
 ```
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
-> ...
+> L'IA a fourni l'arborescence (`public/`, `app/views/`, `app/models/`, `data/`, `sql/`), le script `schema.sql` contenant les requêtes `CREATE TABLE` et `INSERT INTO` pour les 4 catégories et les 9 produits, ainsi que la commande `sqlite3 data/shop.db < sql/schema.sql` après nettoyage d'un commentaire mal encodé en première ligne.
 
-**Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
+**Utilisation de la réponse :** `utilisée après modification` 
 
-- **Modifications faites par l'étudiant et raison :**
-- **Vérification :** comment la réponse a été testée (exécution, comparaison avec la page correspondante de `template/version-A` dans le navigateur, lecture du code)
-- **Fichier(s) et commit concernés :**
-- **Explication personnelle :** expliquer en 2 phrases le fonctionnement du code obtenu, avec les mots de l'étudiant
-
+- **Modifications faites par l'étudiant et raison :** Nous avons copié le dossier `vendor/` depuis le squelette fourni pour éviter de retélécharger FlightPHP via Composer, et copié les 19 images du template dans `public/assets/images/`.
+- **Vérification :** Exécution de `sqlite3 ecommerce/data/shop.db < ecommerce/sql/schema.sql` sans erreur et vérification du contenu des tables avec un `SELECT * FROM categorie;`.
+- **Fichier(s) et commit concernés :** `ecommerce/sql/schema.sql`, `ecommerce/data/shop.db`, `ecommerce/public/assets/images/*` — commit `[etape-0] arborescence projet et base sqlite`.
+- **Explication personnelle :** Le script `schema.sql` supprime d'abord les anciennes tables si elles existent puis recrée `categorie` et `produit` liées par une clé étrangère `categorie_id`. La redirection `<` permet à la commande `sqlite3` d'exécuter tout le fichier SQL d'un coup pour générer le fichier de base de données `shop.db`.
 ### Prompt n° 2
 
-- **Date et heure :**
-- **Auteur :**
-- **Outil et modèle :**
-- **Étape concernée :**
-- **Objectif visé :**
+- **Date et heure :** 17/12/2026 à 10h55
+- **Auteur :** ETU5110
+- **Outil et modèle :** Gemini
+- **Étape concernée :** Étapes 2 et 3 (Vérification des routes, fichier `.htaccess` et finalisation Git)
+- **Objectif visé :** Ajouter la réécriture d'URL Apache (`.htaccess`), vérifier la gestion des erreurs 404 sur la fiche produit et fusionner la branche `dev` vers `main`.
+
 
 **Prompt envoyé :**
 
-```text
+```
+Que faut-il mettre dans le fichier public/.htaccess pour que FlightPHP fonctionne sous Apache, comment s'assurer que la route /produit/@id renvoie bien une erreur 404 si l'id n'existe pas, et quelles commandes Git utiliser pour fusionner dev vers main proprement ?
+
 ```
 
 **Réponse de l'IA (résumé) :**
 
-> ...
+>  L'IA a donné les 4 directives `RewriteEngine` et `RewriteRule` pour rediriger toutes les requêtes inexistantes vers `index.php`. Elle a confirmé l'appel à `Flight::notFound()` lorsque la fonction `fiche_produit($id)` retourne `null`, ainsi que la séquence `git checkout main`, `git merge dev` et `git push origin main`.
 
 **Utilisation de la réponse :**
 
-- **Modifications faites par l'étudiant et raison :**
-- **Vérification :**
-- **Fichier(s) et commit concernés :**
-- **Explication personnelle :**
+- **Modifications faites par l'étudiant et raison :** Création du fichier `ecommerce/public/.htaccess` et ajout d'un contrôle d'existence sur la catégorie dans la route `/categorie/@id` en plus de `/produit/@id`.
+- **Vérification :** Test dans Firefox des URLs invalides (`/produit/999` et `/categorie/99`) pour vérifier le renvoi d'une page 404, relecture complète des vues PHP (`produits.php` et `fiche.php`) et contrôle de l'historique avec `git shortlog -sne`.
+- **Fichier(s) et commit concernés :** `ecommerce/public/.htaccess`, `JOURNAL-DE-TRAVAIL-partie1.md` — commit `[etape-3] ajout htaccess verification routes et journal`.
+- **Explication personnelle :** Le fichier `.htaccess` permet à Apache de rediriger toutes les URL propres comme `/produits` ou `/produit/5` vers le contrôleur frontal `public/index.php`. La vérification `if (!$produit) { Flight::notFound(); return; }` stoppe l'exécution et renvoie proprement un code HTTP 404 si un utilisateur tape un identifiant qui n'existe pas dans la base SQLite.
+
 
 *(ajouter autant de blocs que nécessaire)*
 
@@ -116,16 +121,22 @@ Un bloc par prompt. Copier le modèle.
 
 | N° | Auteur | Étape | Utilisation (telle quelle, modifiée, rejetée) | Commit |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+| 1 | ETU5033 | Étape 0 et Étape 1 | Modifiée | `[etape-0] arborescence projet et base sqlite` |
+| 2 | ETU5110 | Étapes 2 et 3 | Modifiée | `[etape-3] ajout htaccess verification routes et journal` |
 
 ---
 
 ## 5. Difficultés rencontrées
 
-| Date | Auteur | Étape | Problème (message d'erreur exact) | Cause trouvée | Solution appliquée | Source utilisée (cours, documentation, IA, camarade) |
+|  Date | Auteur | Étape | Problème (message d'erreur exact) | Cause trouvée | Solution appliquée | Source utilisée (cours, documentation, IA, camarade) |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 17/12/2026 | ETU5033 | Étape 0 | Dossier vide poussé sur GitHub lors de la création du dépôt (`Partie-1`) | Le dépôt Git pointait vers un sous-dossier `Partie-1/` vide au lieu du dossier contenant les fichiers | Déplacement de tous les fichiers du projet dans le dossier racine du dépôt Git avant de faire `git add` et `git push` | IA (Gemini) et GitHub Desktop |
+| 17/12/2026 | ETU5110 | Étape 0 | `This folder contains files. Git can only clone to empty folders` et dépôt absent de la liste | L'invitation de collaboration GitHub n'avait pas encore été acceptée et le dossier cible local n'était pas vide | Acceptation de l'invitation sur GitHub.com, rafraîchissement de la liste et clonage dans un nouveau dossier vide | IA (Gemini) et camarade |
+| 17/12/2026 | ETU5033 | Étape 1 | `Error: near line 1: near "-": syntax error` lors de l'importation SQL | Un caractère invisible/mal encodé était présent sur la première ligne de commentaire du fichier `schema.sql` | Suppression de la ligne de commentaire en tête de fichier et régénération propre de `data/shop.db` | IA (Gemini) |
+| 17/12/2026 | ETU5033 | Étape 0 | `Failed to listen on localhost:8000 (reason: Address already in use)` | Un autre serveur PHP tournait déjà en arrière-plan sur le port `8000` | Lancement du serveur de développement sur un port libre avec la commande `php -S localhost:8001 -t public` | IA (Gemini) |
+| 17/12/2026 | ETU5033 | Étape 0 | `PHP Fatal error: Uncaught Error: Failed opening required '.../app/models/categorie.php'` (Erreur 500) | Le fichier `public/index.php` avait été lancé avant la création des modèles `categorie.php` et `produit.php` dans `app/models/` | Création des deux fichiers modèles avec leurs fonctions PDO puis rechargement de la page | Terminal PHP et IA (Gemini) |
+| 17/12/2026 | ETU5033 | Étape 0 | `La connexion a échoué — Firefox ne peut établir de connexion avec le serveur à l’adresse localhost:8001` | Le serveur PHP avait été arrêté dans le terminal (`Ctrl + C`) pour exécuter les commandes `git commit` et `git push` | Relance du serveur PHP dans un terminal dédié et ouverture d'un second terminal séparé pour les commandes Git | IA (Gemini) |
+
 
 ---
 
