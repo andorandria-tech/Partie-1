@@ -35,10 +35,10 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
-| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | | | | |
-| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | | | | |
-| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
-| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
+| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` |Randriamampiadanirina Ando Nantenaina |Binôme| terminer | git commit -m "[etape-0] identification membres journal"|
+| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | Randriamampiadanirina Ando Nantenaina| Binôme |terminer |git commit -m"[etape 1] base Sqlite|
+| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil |Ravelojaona  Narovana Andrandraina Francio| IA / Binôme| terminer | git commit -m"faroa"|
+| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires |Ravelojaona  Narovana Andrandraina Francio | IA / Binôme| terminer | git commit -m"faroa"|
 
 ---
 
